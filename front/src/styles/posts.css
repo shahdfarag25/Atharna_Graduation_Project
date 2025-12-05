@@ -1,0 +1,135 @@
+.post-feed-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 50px 20px 60px;
+  background-color: #fefcf5;
+  font-family: 'Segoe UI', 'Noto Naskh Arabic', serif;
+}
+
+.post-card {
+  background: linear-gradient(to bottom right, #fffaf0, #fef6e4);
+  border: 2px solid #b89b72;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 650px;
+  width: 100%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.post-header-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    #cbb279,
+    #cbb279 10px,
+    #d7c8a0 10px,
+    #d7c8a0 20px
+  );
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.post-user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.post-user-name {
+  font-weight: bold;
+  color: #5b3c2a;
+  font-size: 16px;
+}
+
+.post-date {
+  font-size: 13px;
+  color: #7a6752;
+}
+
+.post-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #3e2c1c;
+  margin: 12px 0;
+  border-left: 4px solid #a67c52;
+  padding-left: 12px;
+}
+
+.post-content {
+  font-size: 16px;
+  color: #3e2f25;
+  line-height: 1.75;
+  padding: 10px 0;
+}
+
+.post-image {
+  width: 100%;
+  max-height: auto;
+  border-radius: 8px;
+  border: 1px solid #c4b28c;
+  margin-top: 16px;
+  object-fit: cover;
+}
+
+.post-card {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .post-feed-wrapper {
+      padding: 5px 20px 60px;
+  }
+  .post-card {
+    padding: 18px;
+  }
+
+  .post-title {
+    font-size: 20px;
+  }
+
+  .post-content {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .post-user-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .post-image {
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-title {
+    font-size: 18px;
+  }
+
+  .post-content {
+    font-size: 14px;
+  }
+
+  .post-user-name,
+  .post-date {
+    font-size: 13px;
+  }
+
+  .post-card {
+    padding: 14px;
+    border-radius: 8px;
+  }
+}

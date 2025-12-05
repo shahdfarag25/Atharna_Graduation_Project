@@ -1,0 +1,117 @@
+.create-post {
+  background-color: #F4F1E0;
+  width: 100%;
+  max-width: 550px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  margin: 30px auto;
+  color: #333;
+}
+
+.create-post .post-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.create-post .post-icon {
+  font-size: 40px;
+  color: #9E2A2F;
+}
+
+.create-post .post-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  background-color: #fff;
+  color: #333;
+  width: 100%;
+}
+
+.create-post .post-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  resize: none;
+  font-size: 14px;
+  background-color: #fff;
+  color: #333;
+  margin-top: 10px;
+}
+
+.create-post .image-preview {
+  margin-top: 15px;
+}
+
+.create-post .preview-image {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  max-height: 200px;
+  object-fit: cover;
+}
+
+.create-post .post-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.create-post .upload-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #1D6A6B;
+  font-weight: 500;
+}
+
+.create-post .submit-button {
+  background-color: #D4AF37;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.create-post .submit-button:hover {
+  background-color: #9E2A2F;
+  transform: translateY(-2px);
+}
+
+.create-post .error-text {
+  color: red;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.create-post .post-categories {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #555;
+}
+
+.create-post .category-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  color: #3E2723;
+}
+
+.create-post .category-icon {
+  font-size: 16px;
+}

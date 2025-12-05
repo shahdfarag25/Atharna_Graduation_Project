@@ -1,0 +1,201 @@
+/* HomePage container */
+.home-page {
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.home-page .hero-section {
+    background-image: url('../../src/Assets/1128905.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 95vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding:0 20px;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.home-page .hero-content {
+    max-width: 600px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.home-page .hero-content h1 {
+    font-size: 3.5em;
+    margin: 0;
+    font-family: 'Times New Roman', serif;
+    letter-spacing: 1px;
+}
+
+.home-page .hero-content p {
+    font-size: 1.5em;
+    margin: 20px 0;
+    line-height: 1.5;
+    font-style: italic;
+}
+
+
+.home-page .cta-button {
+    background-color: #D4AF37;
+    color: white;
+    font-size: 18px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.home-page .cta-button:hover {
+    background-color: #9E2A2F;
+    transform: translateY(-5px); 
+}
+
+.home-page .about-section {
+    padding: 50px 20px;
+    background-color: #F4F1E0;
+    text-align: center;
+    animation: fadeIn 1.5s ease-in-out;
+    -webkit-animation: fadeIn 1.5s ease-in-out;
+}
+
+.home-page .about-section h2 {
+    font-size: 2.8em;
+    margin-bottom: 20px;
+    font-family: 'Times New Roman', serif;
+    color: #9E2A2F;
+}
+
+.home-page .about-section p {
+    font-size: 1.3em;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+
+.home-page .featured-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 40px 20px;
+    background-color: #CBBF99;
+    text-align: center;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.home-page .card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-page .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.home-page .card h3 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    font-family: 'Times New Roman', serif;
+    color: #1D6A6B;
+}
+
+.home-page .card p {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.home-page .card .cta-button {
+    background-color: #1D6A6B;
+}
+
+.home-page .card .cta-button:hover {
+    background-color: #3E2723;
+}
+
+/* Footer */
+.home-page .footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #9E2A2F;
+    color: white;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* to handle card in home-page */
+
+.featured-museums {
+    padding: 40px 20px;
+    text-align: center;
+  }
+  
+  .museum-cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  
+@media (max-width: 768px) {
+    .home-page .hero-section {
+        height: 60vh;
+    }
+
+    .home-page .hero-content h1 {
+        font-size: 2.8em;
+    }
+
+    .home-page .about-section h2 {
+        font-size: 2.2em;
+    }
+
+    .home-page .featured-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .home-page .card {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .home-page .cta-button {
+        padding: 12px 25px;
+    }
+}
+
+@media (max-width: 576px) {
+    .home-page .cta-button {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+}
+
+

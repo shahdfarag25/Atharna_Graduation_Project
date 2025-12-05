@@ -1,0 +1,158 @@
+.dashboard {
+    display: flex;
+  }
+  
+  .sidebar {
+    width: 250px;
+    background-color: #9e652f;
+    color: white;
+    padding: 20px;
+    height: 100;
+  }
+  
+  .sidebar-title {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 20px;
+  }
+  
+  a {
+    color: whitesmoke;
+    text-decoration: none;
+  }
+  
+  a:hover{
+    color: #9e2a2f;
+  }
+  .sidebar-menu {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .sidebar-item {
+    margin: 15px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: whitesmoke;
+  }
+  
+  .sidebar-item:hover {
+    color: #9e2a2f;
+  }
+  
+  .main-content {
+    flex: 1;
+    padding: 20px;
+  }
+  
+  .user-table-container {
+    text-align: center;
+    padding: 0px;
+    max-width: 1000px;
+    margin: 0 auto;
+    font-family: 'Georgia', serif;
+    background-color: #f8f8f8;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .user-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+  }
+  
+  .user-table thead {
+    background-color: #9e652f;
+    color: white;
+  }
+  
+  .user-table th {
+    padding: 15px 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  
+  .user-table tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  .user-table tbody tr:last-of-type {
+    border-bottom: none;
+  }
+  
+  .user-table tbody tr:hover {
+    background-color: #f5e6d8;
+    cursor: pointer;
+  }
+  
+  .user-table tbody tr.selected {
+    background-color: #e8d5c4;
+  }
+  
+  .user-table td {
+    padding: 15px 20px;
+    color: #555;
+    font-size: 15px;
+  }
+  
+  .loading-message,
+  .error-message {
+    text-align: center;
+    padding: 20px;
+    font-size: 18px;
+    color: #555;
+    font-style: italic;
+  }
+  
+  .error-message {
+    color: #9e2a2f;
+  }
+  
+  @media (max-width: 768px) {
+    .user-table th,
+    .user-table td {
+        padding: 12px 15px;
+    }
+  
+    .user-table-container {
+        padding: 15px;
+    }
+  }
+  
+  .action-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 2px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .change-role-button {
+    background-color: #9e652f;
+    color: white;
+  }
+  
+  .change-role-button:hover {
+    background-color: #8a5730;
+  }
+  
+  .delete-button {
+    background-color: #9e2a2f;
+    color: white;
+  }
+  
+  .delete-button:hover {
+    background-color: #8a2428;
+  }
+  
+  .action-button {
+    pointer-events: auto;
+  }

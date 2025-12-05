@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  Fname        String
+  Lname        String
+  email        String   @unique
+  password     String
+  points       Int
+  type         Role     @default(USER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  secretWord   String
+  answers      Answer[]
+  gamesCreated Game[]   @relation("UserCreatedGames")
+  posts        Post[]
+  rating       Rating[]
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  status    String   @default("PENDING")
+  deleted   Boolean  @default(false)
+  userId    Int
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Museum {
+  id          Int         @id @default(autoincrement())
+  name        String      @unique
+  type        Category    @default(UNKNOWN)
+  location    Governorate @default(CAIRO)
+  info        String
+  ticketPrice Int
+  imageId     Int?        @unique
+  image       Image?      @relation(fields: [imageId], references: [id])
+  ratings     Rating[]
+}
+
+model Image {
+  id       Int     @id
+  filename String
+  mimetype String
+  museum   Museum?
+}
+
+model Question {
+  id            Int      @id @default(autoincrement())
+  questionText  String
+  choices       String[]
+  correctAnswer String
+  difficulty    String
+  answers       Answer[]
+}
+
+model Answer {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  questionId     Int
+  selectedAnswer String
+  isCorrect      Boolean
+  createdAt      DateTime @default(now())
+  question       Question @relation(fields: [questionId], references: [id])
+  user           User     @relation(fields: [userId], references: [id])
+}
+
+model Game {
+  id                Int      @id @default(autoincrement())
+  player1           String
+  player2           String
+  player1Symbol     String
+  player2Symbol     String
+  winner            String?
+  board             String
+  currentTurnSymbol String?
+  createdAt         DateTime @default(now())
+  createdById       Int?
+  createdBy         User?    @relation("UserCreatedGames", fields: [createdById], references: [id])
+}
+
+model Rating {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  placeId   Int
+  rating    Float
+  createdAt DateTime @default(now())
+  museum    Museum   @relation(fields: [placeId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Category {
+  CITYS_HISTORY
+  COPTIC
+  GREEK
+  HISTORIC
+  ISLAMIC
+  MILITARY
+  OTTOMAN
+  PHARAONIC
+  ROMANIAN
+  ROYAL
+  SUNKEN
+  UNKNOWN
+}
+
+enum Governorate {
+  ALEXANDRIA
+  ASWAN
+  ASYUT
+  BEHIRA
+  BENI_SUEF
+  CAIRO
+  DAKAHLIA
+  DUMYETTA
+  FAYOUM
+  GHARBIA
+  GIZA
+  ISMAILIA
+  KAFR_ELSHEIKH
+  LUXOR
+  MATRUH
+  MINYA
+  MONOFIA
+  NEW_VALLEY
+  NORTH_SINAI
+  PORTSAID
+  QALYUBIA
+  QENNA
+  RED_SEA
+  SHARQIA
+  SOUTH_SINAI
+  SUEZ
+  SUHAG
+}
